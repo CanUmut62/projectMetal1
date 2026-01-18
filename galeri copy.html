@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="tr" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Galeri - Yenikent Metal</title>
+    <meta name="description"
+        content="Yenikent Metal tamamlanan projeler, çelik çatı, ferforje ve demir doğrama örnekleri.">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700&family=Lato:wght@400;700&display=swap"
+        rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: { primary: '#1a1a1a', accent: '#d97706', secondary: '#f3f4f6' },
+                    fontFamily: { sans: ['Heebo', 'sans-serif'], body: ['Lato', 'sans-serif'] }
+                }
+            }
+        }
+    </script>
+    <style>
+        .masonry-grid {
+            column-count: 1;
+            column-gap: 1.5rem;
+        }
+
+        @media (min-width: 640px) {
+            .masonry-grid {
+                column-count: 2;
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .masonry-grid {
+                column-count: 3;
+            }
+        }
+
+        .masonry-item {
+            break-inside: avoid;
+            margin-bottom: 1.5rem;
+        }
+
+        /* Lightbox Animasyonları */
+        #lightbox {
+            transition: opacity 0.3s ease;
+        }
+
+        #lightbox.hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        #lightbox:not(.hidden) {
+            opacity: 1;
+            pointer-events: auto;
+        }
+    </style>
+</head>
+
+<body class="font-body text-gray-700 antialiased bg-gray-50">
+
+    <header class="bg-white shadow-md sticky top-0 z-50">
+        <div class="container mx-auto px-4">
+            <div class="flex justify-between items-center h-24">
+                <div class="flex-shrink-0">
+                    <a href="index.html">
+                        <img src="assets/logo.png" alt="Yenikent Metal Logo" class="h-16 w-auto object-contain">
+                    </a>
+                </div>
+                <nav class="hidden lg:flex space-x-8 items-center font-sans font-bold text-primary">
+                    <a href="index.html" class="hover:text-accent transition">ANA SAYFA</a>
+                    <a href="index.html#hakkimizda" class="hover:text-accent transition">HAKKIMIZDA</a>
+                    <a href="galeri.html" class="text-accent transition">GALERİ</a>
+                    <a href="index.html#iletisim" class="hover:text-accent transition">İLETİŞİM</a>
+                </nav>
+                <div class="lg:hidden">
+                    <button id="mobile-menu-btn" class="text-primary hover:text-accent focus:outline-none"><i
+                            class="fas fa-bars text-2xl"></i></button>
+                </div>
+            </div>
+        </div>
+        <div id="mobile-menu" class="hidden lg:hidden bg-white border-t">
+            <nav class="flex flex-col p-4 space-y-4 font-bold text-primary text-center">
+                <a href="index.html" class="py-2 border-b">ANA SAYFA</a>
+                <a href="galeri.html" class="py-2 text-accent">GALERİ</a>
+                <a href="index.html#iletisim" class="py-2">İLETİŞİM</a>
+            </nav>
+        </div>
+    </header>
+
+    <section class="bg-primary text-white py-16">
+        <div class="container mx-auto px-4 text-center">
+            <h1 class="text-4xl font-bold mb-4">Projelerimiz</h1>
+            <p class="text-gray-400 max-w-2xl mx-auto">Kalite ve güvenle tamamladığımız işlerden seçkiler. Fotoğrafları
+                incelemek için üzerine tıklayınız.</p>
+        </div>
+    </section>
+
+    <section class="py-16">
+        <div class="container mx-auto px-4">
+            <div id="full-gallery" class="masonry-grid">
+            </div>
+        </div>
+    </section>
+
+    <div id="lightbox" class="fixed inset-0 z-[60] bg-black/95 hidden flex justify-center items-center p-4">
+
+        <button onclick="closeLightbox()"
+            class="absolute top-6 right-6 text-white text-4xl hover:text-accent transition z-50">
+            <i class="fas fa-times"></i>
+        </button>
+
+        <button onclick="changeImage(-1)"
+            class="absolute left-4 text-white text-3xl md:text-5xl hover:text-accent transition p-4 z-50">
+            <i class="fas fa-chevron-left"></i>
+        </button>
+
+        <div class="relative max-w-5xl max-h-screen">
+            <img id="lightbox-img" src="" alt="Büyük Resim"
+                class="max-h-[85vh] w-auto object-contain rounded shadow-2xl">
+            <div class="text-center mt-4 text-white">
+                <h3 id="lightbox-title" class="text-2xl font-bold"></h3>
+                <p id="lightbox-desc" class="text-gray-400 text-sm mt-1"></p>
+            </div>
+        </div>
+
+        <button onclick="changeImage(1)"
+            class="absolute right-4 text-white text-3xl md:text-5xl hover:text-accent transition p-4 z-50">
+            <i class="fas fa-chevron-right"></i>
+        </button>
+    </div>
+
+    <footer class="bg-[#070707] text-gray-300 py-8 border-t border-gray-800 text-center">
+        <p>&copy; 2026 Yenikent Metal. Tüm hakları saklıdır.</p>
+    </footer>
+
+    <script>
+        // Mobil Menü
+        document.getElementById('mobile-menu-btn').addEventListener('click', () => {
+            document.getElementById('mobile-menu').classList.toggle('hidden');
+        });
+
+        // --- GALERİ VERİSİ ---
+        const projects = [
+            { id: 1, title: "Çelik Çatı Sistemleri", desc: "Fabrika Çatı Kaplama" },
+            { id: 2, title: "Yangın Merdiveni", desc: "Güvenlik Standartlarına Uygun" },
+            { id: 3, title: "Ferforje Kapı", desc: "Özel Tasarım Lazer Kesim" },
+            { id: 4, title: "Balkon Korkuluğu", desc: "Paslanmaz Çelik" },
+            { id: 5, title: "Asma Kat", desc: "Depo Çözümleri" },
+            // Diğerleri için varsayılan değer kullanılacak
+        ];
+
+        const galleryContainer = document.getElementById('full-gallery');
+        const totalImages = 19;
+
+        // Galeriyi Doldur
+        for (let i = 1; i <= totalImages; i++) {
+            const projectData = projects.find(p => p.id === i) || {
+                title: "Yenikent Metal",
+                desc: "Özel İmalat & Montaj"
+            };
+
+            const item = document.createElement('div');
+            // Tıklama özelliği (onclick) eklendi
+            item.className = 'masonry-item relative group overflow-hidden rounded-xl shadow-lg cursor-pointer';
+            item.onclick = function () { openLightbox(i); };
+
+            item.innerHTML = `
+                <img src="assets/${i}.jpg" alt="${projectData.title}" class="w-full h-auto object-cover transform transition duration-700 group-hover:scale-110">
+                <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6">
+                    <h3 class="text-white text-xl font-bold translate-y-4 group-hover:translate-y-0 transition duration-500">${projectData.title}</h3>
+                    <p class="text-accent text-sm font-medium translate-y-4 group-hover:translate-y-0 transition duration-500 delay-100"><i class="fas fa-search-plus mr-2"></i>İncelemek için tıkla</p>
+                </div>
+            `;
+            galleryContainer.appendChild(item);
+        }
+
+        // --- LIGHTBOX FONKSİYONLARI ---
+        let currentImageIndex = 1;
+        const lightbox = document.getElementById('lightbox');
+        const lightboxImg = document.getElementById('lightbox-img');
+        const lightboxTitle = document.getElementById('lightbox-title');
+        const lightboxDesc = document.getElementById('lightbox-desc');
+
+        // Lightbox Aç
+        function openLightbox(index) {
+            currentImageIndex = index;
+            updateLightboxContent();
+            lightbox.classList.remove('hidden');
+            document.body.style.overflow = 'hidden'; // Arka planda kaydırmayı engelle
+        }
+
+        // Lightbox Kapat
+        function closeLightbox() {
+            lightbox.classList.add('hidden');
+            document.body.style.overflow = 'auto'; // Kaydırmayı geri aç
+        }
+
+        // Resim Değiştir (İleri/Geri)
+        function changeImage(direction) {
+            currentImageIndex += direction;
+
+            // Başa veya sona gelince döngü
+            if (currentImageIndex > totalImages) currentImageIndex = 1;
+            if (currentImageIndex < 1) currentImageIndex = totalImages;
+
+            updateLightboxContent();
+        }
+
+        // İçeriği Güncelle
+        function updateLightboxContent() {
+            // Resmi güncelle
+            lightboxImg.src = `assets/${currentImageIndex}.jpg`;
+
+            // Yazıyı bul ve güncelle
+            const projectData = projects.find(p => p.id === currentImageIndex) || {
+                title: "Yenikent Metal",
+                desc: "Özel İmalat & Montaj"
+            };
+            lightboxTitle.innerText = projectData.title;
+            lightboxDesc.innerText = projectData.desc;
+        }
+
+        // Klavye Kontrolleri (Esc, Sağ, Sol)
+        document.addEventListener('keydown', function (e) {
+            if (lightbox.classList.contains('hidden')) return;
+
+            if (e.key === 'Escape') closeLightbox();
+            if (e.key === 'ArrowRight') changeImage(1);
+            if (e.key === 'ArrowLeft') changeImage(-1);
+        });
+
+        // Siyah alana tıklayınca kapatma
+        lightbox.addEventListener('click', function (e) {
+            if (e.target === lightbox) {
+                closeLightbox();
+            }
+        });
+
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="tr" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Projelerimiz - Yenikent Metal</title>
+    <meta name="description"
+        content="Yenikent Metal referans projeler. Demir doğrama, çelik çatı ve ferforje işlerimizi kategorilere göre inceleyin.">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700&family=Lato:wght@400;700&display=swap"
+        rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: { primary: '#1a1a1a', accent: '#d97706', secondary: '#f3f4f6' },
+                    fontFamily: { sans: ['Heebo', 'sans-serif'], body: ['Lato', 'sans-serif'] }
+                }
+            }
+        }
+    </script>
+    <style>
+        .masonry-grid {
+            column-count: 1;
+            column-gap: 1.5rem;
+        }
+
+        @media (min-width: 640px) {
+            .masonry-grid {
+                column-count: 2;
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .masonry-grid {
+                column-count: 3;
+            }
+        }
+
+        .masonry-item {
+            break-inside: avoid;
+            margin-bottom: 1.5rem;
+        }
+
+        /* Filtreleme Animasyonu */
+        .filter-btn.active {
+            background-color: #d97706;
+            color: white;
+            border-color: #d97706;
+        }
+
+        .gallery-item {
+            transition: all 0.4s ease-in-out;
+        }
+
+        .gallery-item.hidden-item {
+            display: none;
+        }
+
+        /* Gizleme sınıfı */
+    </style>
+</head>
+
+<body class="font-body text-gray-700 antialiased bg-gray-50">
+
+    <header class="bg-white shadow-md sticky top-0 z-50">
+        <div class="container mx-auto px-4">
+            <div class="flex justify-between items-center h-24">
+                <div class="flex-shrink-0">
+                    <a href="index.html">
+                        <img src="assets/logo.png" alt="Yenikent Metal Logo" class="h-16 w-auto object-contain">
+                    </a>
+                </div>
+                <nav class="hidden lg:flex space-x-8 items-center font-sans font-bold text-primary">
+                    <a href="index.html" class="hover:text-accent transition">ANA SAYFA</a>
+                    <a href="index.html#hakkimizda" class="hover:text-accent transition">HAKKIMIZDA</a>
+                    <a href="galeri.html" class="text-accent transition">GALERİ</a>
+                    <a href="iletisim.html" class="hover:text-accent transition">İLETİŞİM</a>
+                </nav>
+                <div class="lg:hidden">
+                    <button id="mobile-menu-btn" class="text-primary hover:text-accent focus:outline-none"><i
+                            class="fas fa-bars text-2xl"></i></button>
+                </div>
+            </div>
+        </div>
+        <div id="mobile-menu" class="hidden lg:hidden bg-white border-t">
+            <nav class="flex flex-col p-4 space-y-4 font-bold text-primary text-center">
+                <a href="index.html" class="py-2 border-b">ANA SAYFA</a>
+                <a href="galeri.html" class="py-2 text-accent">GALERİ</a>
+                <a href="iletisim.html" class="py-2">İLETİŞİM</a>
+            </nav>
+        </div>
+    </header>
+
+    <section class="bg-primary text-white py-16">
+        <div class="container mx-auto px-4 text-center">
+            <h1 class="text-4xl font-bold mb-4">Projelerimiz</h1>
+            <p class="text-gray-400 max-w-2xl mx-auto">İhtiyacınıza uygun kategoriyi seçerek tamamladığımız işleri
+                inceleyebilirsiniz.</p>
+        </div>
+    </section>
+
+    <section class="py-16">
+        <div class="container mx-auto px-4">
+
+            <div class="flex flex-wrap justify-center gap-4 mb-12">
+                <button
+                    class="filter-btn active border-2 border-gray-300 px-6 py-2 rounded-full font-bold hover:border-accent hover:text-accent transition"
+                    onclick="filterGallery('all', this)">Tümü</button>
+                <button
+                    class="filter-btn border-2 border-gray-300 px-6 py-2 rounded-full font-bold hover:border-accent hover:text-accent transition"
+                    onclick="filterGallery('celik-cati', this)">Çelik Çatı</button>
+                <button
+                    class="filter-btn border-2 border-gray-300 px-6 py-2 rounded-full font-bold hover:border-accent hover:text-accent transition"
+                    onclick="filterGallery('ferforje', this)">Ferforje</button>
+                <button
+                    class="filter-btn border-2 border-gray-300 px-6 py-2 rounded-full font-bold hover:border-accent hover:text-accent transition"
+                    onclick="filterGallery('demir-dograma', this)">Demir Doğrama</button>
+                <button
+                    class="filter-btn border-2 border-gray-300 px-6 py-2 rounded-full font-bold hover:border-accent hover:text-accent transition"
+                    onclick="filterGallery('ozel-imalat', this)">Özel İmalat</button>
+            </div>
+
+            <div id="full-gallery" class="masonry-grid min-h-[500px]">
+            </div>
+        </div>
+    </section>
+
+    <div id="lightbox"
+        class="fixed inset-0 z-[60] bg-black/95 hidden flex justify-center items-center p-4 backdrop-blur-sm">
+
+        <button onclick="closeLightbox()"
+            class="absolute top-6 right-6 text-white text-4xl hover:text-accent transition z-50"><i
+                class="fas fa-times"></i></button>
+        <button onclick="changeImage(-1)"
+            class="absolute left-4 text-white text-3xl md:text-5xl hover:text-accent transition p-4 z-50"><i
+                class="fas fa-chevron-left"></i></button>
+        <button onclick="changeImage(1)"
+            class="absolute right-4 text-white text-3xl md:text-5xl hover:text-accent transition p-4 z-50"><i
+                class="fas fa-chevron-right"></i></button>
+
+        <div class="relative max-w-4xl w-full flex flex-col items-center">
+            <img id="lightbox-img" src="" alt="Büyük Resim"
+                class="max-h-[70vh] w-auto object-contain rounded shadow-2xl mb-6">
+
+            <div class="bg-white w-full max-w-lg p-6 rounded-xl shadow-2xl text-center relative">
+                <h3 id="lightbox-title" class="text-2xl font-bold text-primary mb-1"></h3>
+                <p id="lightbox-desc" class="text-gray-500 text-sm mb-4"></p>
+
+                <a id="whatsapp-btn" href="#" target="_blank"
+                    class="bg-green-500 text-white px-6 py-3 rounded-lg font-bold hover:bg-green-600 transition flex items-center justify-center gap-2 shadow-lg hover:-translate-y-1 transform duration-200">
+                    <i class="fab fa-whatsapp text-xl"></i>
+                    Bu Proje İçin Fiyat Al
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <footer class="bg-[#070707] text-gray-300 py-8 border-t border-gray-800 text-center">
+        <p>&copy; 2026 Yenikent Metal. Tüm hakları saklıdır.</p>
+    </footer>
+
+    <a href="https://wa.me/905404628548?text=Genel bilgi almak istiyorum" target="_blank"
+        class="fixed bottom-6 right-6 bg-green-500 text-white p-4 rounded-full shadow-lg hover:scale-110 duration-300 z-50 flex items-center justify-center w-14 h-14">
+        <i class="fab fa-whatsapp text-3xl"></i>
+    </a>
+
+    <script>
+        // Mobil Menü
+        document.getElementById('mobile-menu-btn').addEventListener('click', () => {
+            document.getElementById('mobile-menu').classList.toggle('hidden');
+        });
+
+        // --- GALERİ VERİLERİ ---
+        // Burada 19 resim için kategorilerini belirledim. 
+        // Sen resim içeriğine göre bu 'category' değerlerini değiştirebilirsin.
+        // Kategoriler: 'celik-cati', 'ferforje', 'demir-dograma', 'ozel-imalat'
+        const projects = [
+            { id: 1, category: "celik-cati", title: "Fabrika Çelik Çatı", desc: "Endüstriyel çatı kaplama sistemi." },
+            { id: 2, category: "demir-dograma", title: "Yangın Merdiveni", desc: "Yönetmeliğe uygun yangın merdiveni." },
+            { id: 3, category: "ferforje", title: "Ferforje Bahçe Kapısı", desc: "Özel lazer kesim motifli kapı." },
+            { id: 4, category: "ferforje", title: "Balkon Korkuluğu", desc: "Paslanmaz şık korkuluk." },
+            { id: 5, category: "celik-cati", title: "Ahır Çatısı", desc: "Besi çiftliği çelik konstrüksiyon." },
+            { id: 6, category: "ozel-imalat", title: "Asma Kat", desc: "Depo içi yük asma katı." },
+            { id: 7, category: "demir-dograma", title: "Pencere Korkuluğu", desc: "Güvenlik demiri." },
+            { id: 8, category: "celik-cati", title: "Sundurma", desc: "Kapı önü pratik sundurma." },
+            // ... Geri kalan resimler için varsayılan atama yapıyoruz ...
+        ];
+
+        // 9'dan 19'a kadar olan resimleri rastgele kategorilere dağıtalım (Sen elle düzeltebilirsin)
+        const categories = ['celik-cati', 'ferforje', 'demir-dograma', 'ozel-imalat'];
+        for (let i = 9; i <= 19; i++) {
+            projects.push({
+                id: i,
+                category: categories[i % 4], // Rastgele dağıtım
+                title: `Referans Proje ${i}`,
+                desc: "Yenikent Metal Kalitesiyle"
+            });
+        }
+
+        const galleryContainer = document.getElementById('full-gallery');
+
+        // Galeriyi Başlat
+        function initGallery() {
+            galleryContainer.innerHTML = '';
+            projects.forEach(project => {
+                const item = document.createElement('div');
+                // Kategori bilgisini class'a eklemiyoruz, data attribute olarak tutuyoruz veya JS ile yönetiyoruz.
+                // Burada direkt elemanı oluşturup gösteriyoruz.
+                item.className = `masonry-item gallery-item relative group overflow-hidden rounded-xl shadow-lg cursor-pointer`;
+                item.dataset.category = project.category; // Filtreleme için etiket
+                item.onclick = function () { openLightbox(project.id); };
+
+                item.innerHTML = `
+                    <img src="assets/${project.id}.jpg" alt="${project.title}" class="w-full h-auto object-cover transform transition duration-700 group-hover:scale-110">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6">
+                        <span class="text-accent text-xs font-bold uppercase mb-1 tracking-wider">${getCategoryName(project.category)}</span>
+                        <h3 class="text-white text-lg font-bold translate-y-4 group-hover:translate-y-0 transition duration-500">${project.title}</h3>
+                    </div>
+                `;
+                galleryContainer.appendChild(item);
+            });
+        }
+
+        // Kategori İsmi Çevirici (Slug -> İsim)
+        function getCategoryName(slug) {
+            if (slug === 'celik-cati') return 'Çelik Çatı';
+            if (slug === 'ferforje') return 'Ferforje';
+            if (slug === 'demir-dograma') return 'Demir Doğrama';
+            if (slug === 'ozel-imalat') return 'Özel İmalat';
+            return 'Genel';
+        }
+
+        // FİLTRELEME FONKSİYONU
+        function filterGallery(category, btn) {
+            // Buton aktiflik durumu
+            document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+
+            const items = document.querySelectorAll('.gallery-item');
+
+            items.forEach(item => {
+                if (category === 'all' || item.dataset.category === category) {
+                    item.style.display = 'block'; // Göster
+                    // Masonry yapısının bozulmaması için küçük bir animasyon hilesi gerekebilir, 
+                    // ama display:none CSS column yapısında genelde çalışır.
+                } else {
+                    item.style.display = 'none'; // Gizle
+                }
+            });
+        }
+
+        // --- LIGHTBOX ---
+        let currentProjectId = 1;
+        // Görünen (filtrelenmiş) projeler listesi üzerinden gezinmek için
+
+        function openLightbox(id) {
+            currentProjectId = id;
+            updateLightboxContent();
+            document.getElementById('lightbox').classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeLightbox() {
+            document.getElementById('lightbox').classList.add('hidden');
+            document.body.style.overflow = 'auto';
+        }
+
+        function updateLightboxContent() {
+            const project = projects.find(p => p.id === currentProjectId);
+            if (!project) return;
+
+            // Resim ve Metin Güncelle
+            document.getElementById('lightbox-img').src = `assets/${project.id}.jpg`;
+            document.getElementById('lightbox-title').innerText = project.title;
+            document.getElementById('lightbox-desc').innerText = project.desc;
+
+            // WHATSAPP LİNKİNİ OLUŞTUR (Sihirli Kısım)
+            const phoneNumber = "905404628548";
+            // Mesaj: Merhaba, web sitenizdeki "Fabrika Çelik Çatı" (Ref: 1) projesi hakkında bilgi almak istiyorum.
+            const message = `Merhaba, web sitenizdeki "${project.title}" (Görsel No: ${project.id}) projesi hakkında bilgi ve fiyat almak istiyorum.`;
+
+            // URL Encode (Boşlukları %20 yapar)
+            const whatsappUrl = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`;
+
+            document.getElementById('whatsapp-btn').href = whatsappUrl;
+        }
+
+        function changeImage(dir) {
+            // Sadece şu an görünür olan (filtrelenmiş) resimler arasında gezmek en doğrusudur ama
+            // basitlik için tüm liste üzerinde geziyoruz.
+            // currentProjectId'nin indexini bul
+            let currentIndex = projects.findIndex(p => p.id === currentProjectId);
+            let nextIndex = currentIndex + dir;
+
+            // Döngü
+            if (nextIndex >= projects.length) nextIndex = 0;
+            if (nextIndex < 0) nextIndex = projects.length - 1;
+
+            currentProjectId = projects[nextIndex].id;
+            updateLightboxContent();
+        }
+
+        // Başlat
+        initGallery();
+
+        // Klavye ve Arkaplan Kapatma
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeLightbox();
+            if (e.key === 'ArrowRight') changeImage(1);
+            if (e.key === 'ArrowLeft') changeImage(-1);
+        });
+        document.getElementById('lightbox').addEventListener('click', (e) => {
+            if (e.target.id === 'lightbox') closeLightbox();
+        });
+
+    </script>
+</body>
+
+</html>
