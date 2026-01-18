@@ -35,15 +35,15 @@
         <div class="container mx-auto px-4">
             <div class="flex justify-between items-center h-24">
                 <div class="flex-shrink-0">
-                    <a href="index.php">
+                    <a href="index.html">
                         <img src="assets/logo.png" alt="Yenikent Metal Logo" class="h-16 w-auto object-contain">
                     </a>
                 </div>
                 <nav class="hidden lg:flex space-x-8 items-center font-sans font-bold text-primary">
-                    <a href="index.php" class="hover:text-accent transition">ANA SAYFA</a>
+                    <a href="index.html" class="hover:text-accent transition">ANA SAYFA</a>
 
-                    <a href="galeri.php" class="text-accent transition">GALERİ</a>
-                    <a href="iletisim.php" class="hover:text-accent transition">İLETİŞİM</a>
+                    <a href="galeri.html" class="text-accent transition">GALERİ</a>
+                    <a href="iletisim.html" class="hover:text-accent transition">İLETİŞİM</a>
                 </nav>
                 <div class="lg:hidden">
                     <button id="mobile-menu-btn" class="text-primary hover:text-accent focus:outline-none"><i
@@ -53,9 +53,9 @@
         </div>
         <div id="mobile-menu" class="hidden lg:hidden bg-white border-t">
             <nav class="flex flex-col p-4 space-y-4 font-bold text-primary text-center">
-                <a href="index.php" class="py-2 border-b">ANA SAYFA</a>
-                <a href="galeri.php" class="py-2 text-accent">GALERİ</a>
-                <a href="iletisim.php" class="py-2">İLETİŞİM</a>
+                <a href="index.html" class="py-2 border-b">ANA SAYFA</a>
+                <a href="galeri.html" class="py-2 text-accent">GALERİ</a>
+                <a href="iletisim.html" class="py-2">İLETİŞİM</a>
             </nav>
         </div>
     </header>
@@ -182,53 +182,53 @@
         // --- GALERİ VERİLERİ (Önemli Kısım) ---
         // 'category' kısmını Türkçe başlıklar olarak yazıyoruz ki direk başlık olsun.
         const projects = [{
-                id: 1,
-                category: "Çelik Çatı Sistemleri",
-                title: "Fabrika Çelik Çatı",
-                desc: "Endüstriyel çatı kaplama sistemi."
-            },
-            {
-                id: 2,
-                category: "Demir Doğrama",
-                title: "Yangın Merdiveni",
-                desc: "Yönetmeliğe uygun yangın merdiveni."
-            },
-            {
-                id: 3,
-                category: "Ferforje İşleri",
-                title: "Ferforje Bahçe Kapısı",
-                desc: "Özel lazer kesim motifli kapı."
-            },
-            {
-                id: 4,
-                category: "Ferforje İşleri",
-                title: "Balkon Korkuluğu",
-                desc: "Paslanmaz şık korkuluk."
-            },
-            {
-                id: 5,
-                category: "Çelik Çatı Sistemleri",
-                title: "Ahır Çatısı",
-                desc: "Besi çiftliği çelik konstrüksiyon."
-            },
-            {
-                id: 6,
-                category: "Özel İmalat",
-                title: "Asma Kat",
-                desc: "Depo içi yük asma katı."
-            },
-            {
-                id: 7,
-                category: "Demir Doğrama",
-                title: "Pencere Korkuluğu",
-                desc: "Güvenlik demiri."
-            },
-            {
-                id: 8,
-                category: "Çelik Çatı Sistemleri",
-                title: "Sundurma",
-                desc: "Kapı önü pratik sundurma."
-            },
+            id: 1,
+            category: "Çelik Çatı Sistemleri",
+            title: "Fabrika Çelik Çatı",
+            desc: "Endüstriyel çatı kaplama sistemi."
+        },
+        {
+            id: 2,
+            category: "Demir Doğrama",
+            title: "Yangın Merdiveni",
+            desc: "Yönetmeliğe uygun yangın merdiveni."
+        },
+        {
+            id: 3,
+            category: "Ferforje İşleri",
+            title: "Ferforje Bahçe Kapısı",
+            desc: "Özel lazer kesim motifli kapı."
+        },
+        {
+            id: 4,
+            category: "Ferforje İşleri",
+            title: "Balkon Korkuluğu",
+            desc: "Paslanmaz şık korkuluk."
+        },
+        {
+            id: 5,
+            category: "Çelik Çatı Sistemleri",
+            title: "Ahır Çatısı",
+            desc: "Besi çiftliği çelik konstrüksiyon."
+        },
+        {
+            id: 6,
+            category: "Özel İmalat",
+            title: "Asma Kat",
+            desc: "Depo içi yük asma katı."
+        },
+        {
+            id: 7,
+            category: "Demir Doğrama",
+            title: "Pencere Korkuluğu",
+            desc: "Güvenlik demiri."
+        },
+        {
+            id: 8,
+            category: "Çelik Çatı Sistemleri",
+            title: "Sundurma",
+            desc: "Kapı önü pratik sundurma."
+        },
             // ... Diğer resimler için rastgele doldurma (Sen elle doldurabilirsin) ...
         ];
 
@@ -271,7 +271,7 @@
             categoryProjects.forEach(project => {
                 const item = document.createElement('div');
                 item.className = "group relative cursor-pointer overflow-hidden rounded-lg shadow-md hover:shadow-xl transition-all duration-300";
-                item.onclick = function() {
+                item.onclick = function () {
                     openLightbox(project.id);
                 };
 
